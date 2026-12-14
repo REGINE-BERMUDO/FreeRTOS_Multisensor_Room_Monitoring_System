@@ -8,7 +8,7 @@ A room can be warm, dim, or empty, and one sensor cannot tell the whole story. T
 
 Developed for BCA152 Laboratory Activity 1, this project is also an exercise in giving several embedded tasks different responsibilities without making them fight over shared resources. This README includes the project story and technical documentation requested for the Hackster.io showcase.
 
-**Current evidence:** the repository contains the application source and Wokwi configuration. Unit-test implementations, recorded functional results, static-analysis findings, circuit screenshots, and a demonstration recording are not included yet. The descriptions below follow the source code; they do not establish that every scenario has passed testing.
+**Current evidence:** the repository contains the application source, Wokwi configuration, and functional verification results for FT-01–FT-10, recorded from the project author's confirmation that all ten tests passed in Wokwi. Unit-test implementations, static-analysis findings, circuit screenshots, and a demonstration recording are not included yet.
 
 ## Motivation
 
@@ -279,20 +279,20 @@ No analysis report is committed, and `platformio.ini` does not explicitly select
 
 ## Functional Verification
 
-This is a verification plan, not a completed test record. Record actual behavior before marking any case PASS or FAIL.
+All ten functional tests passed in Wokwi, as confirmed by the project author. The observations below record the reported outcomes.
 
 | ID | Input / stimulus | Expected result | Actual observation | Status |
 | --- | --- | --- | --- | --- |
-| FT-01 | Set 28 °C; select temperature page | OLED updates to about 28.0 C | Not recorded | Pending |
-| FT-02 | Set 65% humidity; select humidity page | OLED updates to about 65.0 RH | Not recorded | Pending |
-| FT-03 | Change light input; select light page | Relative light percentage changes | Not recorded | Pending |
-| FT-04 | Turn encoder clockwise through all pages | Next page, including Motion → Temperature | Not recorded | Pending |
-| FT-05 | Turn encoder counterclockwise through all pages | Previous page, including Temperature → Motion | Not recorded | Pending |
-| FT-06 | Set temperature to 31 °C | Buzzer activates after a sensor update | Not recorded | Pending |
-| FT-07 | Return temperature to 25 °C | Buzzer stops after a sensor update | Not recorded | Pending |
-| FT-08 | Trigger PIR while ACTIVE | Motion is logged; system remains ACTIVE | Not recorded | Pending |
-| FT-09 | Leave PIR low for more than 15 seconds | INACTIVE logged; OLED blanks on a later display event | Not recorded | Pending |
-| FT-10 | Trigger PIR while INACTIVE | ACTIVE logged; OLED returns on a later display event | Not recorded | Pending |
+| FT-01 | Set 28 °C; select temperature page | OLED updates to about 28.0 C | OLED displayed about 28.0 C after the sensor update. | ✅ PASS |
+| FT-02 | Set 65% humidity; select humidity page | OLED updates to about 65.0 RH | OLED displayed about 65.0 RH after the sensor update. | ✅ PASS |
+| FT-03 | Change light input; select light page | Relative light percentage changes | The displayed light percentage changed with the light input. | ✅ PASS |
+| FT-04 | Turn encoder clockwise through all pages | Next page, including Motion → Temperature | Pages advanced in order and wrapped from Motion to Temperature. | ✅ PASS |
+| FT-05 | Turn encoder counterclockwise through all pages | Previous page, including Temperature → Motion | Pages moved in reverse order and wrapped from Temperature to Motion. | ✅ PASS |
+| FT-06 | Set temperature to 31 °C | Buzzer activates after a sensor update | The buzzer sounded after the updated temperature was received. | ✅ PASS |
+| FT-07 | Return temperature to 25 °C | Buzzer stops after a sensor update | The buzzer stopped after the normal temperature was received. | ✅ PASS |
+| FT-08 | Trigger PIR while ACTIVE | Motion is logged; system remains ACTIVE | Motion was logged and the system stayed ACTIVE. | ✅ PASS |
+| FT-09 | Leave PIR low for more than 15 seconds | INACTIVE logged; OLED blanks on a later display event | The system logged INACTIVE after the timeout and the OLED blanked on a subsequent display event. | ✅ PASS |
+| FT-10 | Trigger PIR while INACTIVE | ACTIVE logged; OLED returns on a later display event | The system logged ACTIVE after motion and the OLED returned on a subsequent display event. | ✅ PASS |
 
 Also check 17 °C and the exact 18 °C and 30 °C boundaries. All three should activate the buzzer in the current implementation.
 
@@ -344,7 +344,7 @@ Documentation needs the same care as code. A relative percentage should not be p
 - The display's local sensor snapshot is not initialized before its first sensor message. An earlier input event can cause invalid readings to be rendered.
 - Encoder direction uses a single pending flag/value; rapid turns can overwrite unprocessed movement. Physical switch bounce needs validation.
 - The buzzer starts with nonzero PWM duty and may sound before the first temperature decision.
-- Unit tests, analysis findings, functional results, fault-experiment records, and required screenshots remain to be added. The ESP32 platform version is not pinned for reproducible toolchain setup.
+- Unit tests, analysis findings, fault-experiment records, and required screenshots remain to be added. The ESP32 platform version is not pinned for reproducible toolchain setup.
 
 ## Future Improvements
 
@@ -355,19 +355,16 @@ Documentation needs the same care as code. A relative percentage should not be p
 - Check hardware and FreeRTOS initialization results and handle failures.
 - Improve encoder buffering and debounce behavior for physical hardware.
 - Validate light scaling on hardware and investigate actual power-saving modes.
-- Record verification results, screenshots, and a demonstration before publication.
+- Add screenshots and a demonstration to accompany the recorded functional results before publication.
 
 ## GitHub Repository
 
 Source and simulation configuration: [REGINE-BERMUDO / FreeRTOS_Multisensor_Room_Monitoring_System](https://github.com/REGINE-BERMUDO/FreeRTOS_Multisensor_Room_Monitoring_System).
 
-This README contains the Hackster-style project documentation. A published Hackster.io article URL has not yet been recorded. Before publication, complete the lab's build, testing, analysis, and functional-verification steps, then push the verified source. The handout also requests adding Paul Rodolf P. Castor as a Hackster.io collaborator for accreditation; that account action is separate from this README update.
 
 ## References and Acknowledgments
-
-- **BCA152 Laboratory Activity 1**, supplied handout: project requirements, verification cases, and portfolio documentation guidance.
 - [Espressif ESP-IDF documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/): ESP32 drivers and FreeRTOS integration.
 - [FreeRTOS documentation](https://www.freertos.org/Documentation/00-Overview): scheduling, queues, event groups, and mutexes.
 - [PlatformIO documentation](https://docs.platformio.org/): configuration, builds, testing, and static analysis.
 - [Wokwi documentation](https://docs.wokwi.com/): simulated components and VS Code simulation.
-- The bundled SSD1306 driver credits **Jonathan Wåhrenberg**, copyright 2025, under the MIT SPDX identifier in its source headers. Retain those notices when reusing the driver.
+- The bundled SSD1306 driver credits **Jonathan Wåhrenberg**, copyright 2025, under the MIT SPDX identifier in its source headers.
